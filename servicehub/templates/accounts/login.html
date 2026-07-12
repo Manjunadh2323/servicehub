@@ -1,0 +1,88 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Login | ServiceHub</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-card">
+
+        <a href="{% url 'home' %}" class="auth-logo">
+            ServiceHub
+        </a>
+
+        <h1>Welcome back</h1>
+
+        <p class="auth-subtitle">
+            Login to book and manage your services.
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="success-message">
+                    {{ message }}
+                </p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <p class="form-error">
+                            {{ error }}
+                        </p>
+                    {% endfor %}
+
+                </div>
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                {% for error in form.non_field_errors %}
+                    <p class="form-error">
+                        {{ error }}
+                    </p>
+                {% endfor %}
+            {% endif %}
+
+            <button type="submit" class="auth-submit">
+                Login
+            </button>
+        </form>
+
+        <p class="auth-bottom-text">
+            Don't have an account?
+
+            <a href="{% url 'customer_register' %}">
+                Create account
+            </a>
+        </p>
+
+    </div>
+
+</body>
+</html>

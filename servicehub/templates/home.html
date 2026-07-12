@@ -1,0 +1,203 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ServiceHub</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">ServiceHub</div>
+
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#services">Services</a>
+            <a href="#">Professionals</a>
+            <a href="#">How It Works</a>
+        </div>
+
+        <div class="nav-actions">
+
+            {% if user.is_authenticated %}
+
+            <span class="welcome-user">
+                Hi, {{ user.username }}
+            </span>
+
+            <a href="{% url 'customer_dashboard' %}" class="join-btn">
+                Dashboard
+            </a>
+
+            <a href="{% url 'logout' %}" class="login-btn">
+                Logout
+            </a>
+
+            {% else %}
+
+            <a href="{% url 'login' %}" class="login-btn">
+                Login
+            </a>
+
+            <a href="{% url 'professionals:professional_register' %}" class="login-btn">
+                Join as Professional
+            </a>
+
+            <a href="{% url 'customer_register' %}" class="join-btn">
+                Create Account
+            </a>
+
+            {% endif %}
+
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+
+            <p class="small-title">TRUSTED LOCAL SERVICES</p>
+
+            <h1>
+                Find trusted professionals<br>
+                near your location
+            </h1>
+
+            <p class="hero-description">
+                Book verified electricians, plumbers, AC technicians,
+                painters, tutors and many more service professionals.
+            </p>
+
+            <div class="search-box">
+
+                <input type="text" placeholder="What service do you need?">
+
+                <input type="text" placeholder="Enter your location">
+
+                <button>Search</button>
+
+            </div>
+
+            <div class="popular-searches">
+                Popular:
+                <span>Electrician</span>
+                <span>Plumber</span>
+                <span>AC Repair</span>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="services-section" id="services">
+
+        <div class="section-heading">
+            <p>OUR SERVICES</p>
+            <h2>Services for every need</h2>
+            <span>
+                Select a category and book a trusted professional.
+            </span>
+        </div>
+
+        <div class="service-container">
+
+            <div class="service-card">
+                <div class="service-icon">⚡</div>
+                <h3>Electrician</h3>
+                <p>Fan repair, wiring, switches and electrical installation.</p>
+                <a href="#">View Professionals</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🔧</div>
+                <h3>Plumber</h3>
+                <p>Pipe leaks, tap repair, bathroom and water services.</p>
+                <a href="#">View Professionals</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">❄️</div>
+                <h3>AC Repair</h3>
+                <p>AC servicing, cooling problems and installation.</p>
+                <a href="#">View Professionals</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🪚</div>
+                <h3>Carpenter</h3>
+                <p>Furniture repair, doors, cupboards and woodwork.</p>
+                <a href="#">View Professionals</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <h3>Painter</h3>
+                <p>Interior painting, exterior painting and wall designs.</p>
+                <a href="#">View Professionals</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📚</div>
+                <h3>Home Tutor</h3>
+                <p>Find experienced tutors for school and college students.</p>
+                <a href="#">View Professionals</a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="how-it-works">
+
+        <div class="section-heading">
+            <p>SIMPLE PROCESS</p>
+            <h2>How ServiceHub works</h2>
+        </div>
+
+        <div class="steps-container">
+
+            <div class="step-card">
+                <span>01</span>
+                <h3>Select a service</h3>
+                <p>Choose the service you need from the available categories.</p>
+            </div>
+
+            <div class="step-card">
+                <span>02</span>
+                <h3>Choose a professional</h3>
+                <p>Compare professionals using ratings, prices and experience.</p>
+            </div>
+
+            <div class="step-card">
+                <span>03</span>
+                <h3>Book the service</h3>
+                <p>Select a suitable time and submit your booking request.</p>
+            </div>
+
+            <div class="step-card">
+                <span>04</span>
+                <h3>Get the work completed</h3>
+                <p>Track the booking and pay after the work is completed.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <div>
+            <h2>ServiceHub</h2>
+            <p>Trusted local professionals, ready when you need them.</p>
+        </div>
+
+        <p>© 2026 ServiceHub. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>

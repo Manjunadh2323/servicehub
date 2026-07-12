@@ -1,0 +1,159 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Customer Dashboard | ServiceHub</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+</head>
+
+<body class="dashboard-page">
+
+    <nav class="navbar">
+        <a href="{% url 'home' %}" class="logo">
+            ServiceHub
+        </a>
+
+        <div class="nav-actions">
+            <span class="welcome-user">
+                Hi, {{ user.username }}
+            </span>
+
+            <a href="{% url 'home' %}" class="login-btn">
+                Home
+            </a>
+
+            <a href="{% url 'logout' %}" class="join-btn">
+                Logout
+            </a>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-header">
+            <div>
+                <p class="dashboard-label">
+                    CUSTOMER DASHBOARD
+                </p>
+
+                <h1>
+                    Welcome, {{ user.username }}
+                </h1>
+
+                <p>
+                    Manage your profile and service bookings.
+                </p>
+            </div>
+
+            <a href="{% url 'home' %}#services" class="dashboard-primary-btn">
+                Book a Service
+            </a>
+        </section>
+
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <p>Total Bookings</p>
+                <h2>{{ bookings.count }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Email</p>
+                <h3>{{ user.email|default:"Not added" }}</h3>
+            </div>
+
+            <div class="stat-card">
+                <p>Phone</p>
+                <h3>{{ user.phone|default:"Not added" }}</h3>
+            </div>
+
+            <div class="stat-card">
+                <p>Account Type</p>
+                <h3>{{ user.get_role_display }}</h3>
+            </div>
+
+        </section>
+
+        <section class="dashboard-section">
+
+            <div class="dashboard-section-heading">
+                <div>
+                    <p class="dashboard-label">BOOKINGS</p>
+                    <h2>My Bookings</h2>
+                </div>
+            </div>
+
+            {% if bookings %}
+
+                <div class="booking-list">
+
+                    {% for booking in bookings %}
+
+                        <div class="booking-card">
+
+                            <div>
+                                <h3>{{ booking.service.name }}</h3>
+
+                                <p>
+                                    Professional:
+                                    {{ booking.professional.user.username }}
+                                </p>
+
+                                <p>
+                                    Date:
+                                    {{ booking.booking_date }}
+                                </p>
+
+                                <p>
+                                    Address:
+                                    {{ booking.address }}
+                                </p>
+                            </div>
+
+                            <span class="booking-status">
+                                {{ booking.get_status_display }}
+                            </span>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-bookings">
+                    <h3>No bookings yet</h3>
+
+                    <p>
+                        Choose a service and book a trusted professional.
+                    </p>
+
+                    <a
+                        href="{% url 'home' %}#services"
+                        class="dashboard-primary-btn"
+                    >
+                        Explore Services
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</body>
+</html>

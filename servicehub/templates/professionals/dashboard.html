@@ -1,0 +1,128 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Professional Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+
+</head>
+
+<body class="dashboard-page">
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        ServiceHub
+
+    </div>
+
+    <div class="nav-actions">
+
+        <a
+            href="{% url 'logout' %}"
+            class="login-btn"
+        >
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+<div class="dashboard-container">
+
+    <h1>
+
+        Welcome
+
+        {{ user.username }}
+
+    </h1>
+
+    <br>
+
+    <div class="stat-card">
+
+        <h3>
+
+            Profession
+
+        </h3>
+
+        <p>
+
+            {{ profile.profession }}
+
+        </p>
+
+    </div>
+
+    <br>
+
+    <div class="stat-card">
+
+        <h3>
+
+            Experience
+
+        </h3>
+
+        <p>
+
+            {{ profile.experience_years }}
+
+            Years
+
+        </p>
+
+    </div>
+
+    <br>
+
+    <div class="stat-card">
+
+        <h3>
+
+            Visit Charge
+
+        </h3>
+
+        <p>
+
+            ₹{{ profile.visit_charge }}
+
+        </p>
+
+    </div>
+
+    <br>
+
+    <div class="stat-card">
+
+        <h3>
+
+            City
+
+        </h3>
+
+        <p>
+
+            {{ profile.city }}
+
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
